@@ -1,0 +1,8 @@
+python verify_index.py
+Final summary from an isolated Gemini File Search run, 2026-12-31
+
+Indexed files=32 chunks=155 (this run)
+added=32 updated=0 skipped=0
+Active documents=155
+Verified files=32 active application chunks=155
+Deleted temporary verification store
