@@ -1,0 +1,7 @@
+services:
+  sync:
+    build: .
+    image: atlas-sync:local
+    env_file: .env
+    volumes:
+      - ./.gemini-store:/app/.gemini-store:ro

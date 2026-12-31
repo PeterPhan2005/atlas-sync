@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements.txt
+!main.py
+!scraper.py
+!converter.py
+!uploader.py
+!local_config.py
+!seed_hashes.json
