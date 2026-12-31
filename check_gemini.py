@@ -1,5 +1,5 @@
 """Run one File Search check against a temporary store."""
-from getpass import getpass
+from local_config import api_key
 from pathlib import Path
 from secrets import token_hex
 from tempfile import TemporaryDirectory
@@ -47,7 +47,7 @@ def check(client, path, code):
 
 
 if __name__ == "__main__":
-    key = getpass("Gemini API key (hidden): ").strip()
+    key = api_key()
     if not key:
         raise SystemExit("No key entered")
     with TemporaryDirectory() as folder, genai.Client(api_key=key) as client:
