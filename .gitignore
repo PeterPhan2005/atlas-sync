@@ -9,3 +9,7 @@ OptiSigns_-_Fullstack_Intern_Take-Home_Test.pdf
 /data/
 
 .gemini-store
+
+node_modules/
+dist/
+*.tsbuildinfo
