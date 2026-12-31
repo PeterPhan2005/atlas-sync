@@ -1,0 +1,36 @@
+name: Daily OptiSigns sync
+
+on:
+  schedule:
+    - cron: '17 1 * * *' # 08:17 in Vietnam (UTC+7)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build sync image
+        run: docker build -t atlas-sync:ci .
+
+      - name: Sync articles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_STORE_NAME: ${{ secrets.GEMINI_STORE_NAME }}
+        run: |
+          set -eu
+          : "${GEMINI_API_KEY:?Missing GEMINI_API_KEY secret}"
+          : "${GEMINI_STORE_NAME:?Missing GEMINI_STORE_NAME secret}"
+          docker run --rm -e GEMINI_API_KEY -e GEMINI_STORE_NAME atlas-sync:ci
