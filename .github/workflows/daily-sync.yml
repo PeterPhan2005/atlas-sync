@@ -25,6 +25,11 @@ jobs:
       - name: Build sync image
         run: docker build -t atlas-sync:ci .
 
+      - name: Run offline tests
+        run: |
+          docker run --rm --network none --entrypoint python \
+            -v "$GITHUB_WORKSPACE:/tests:ro" -w /tests atlas-sync:ci -m unittest -v
+
       - name: Sync articles
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from main import sync
+from uploader import sync
 from google.genai import types
 
 

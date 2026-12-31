@@ -1,5 +1,6 @@
 """Fetch published English help articles from Zendesk."""
 import json
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 BASE = "https://support.optisigns.com/api/v2/help_center/en-us/articles"
@@ -11,7 +12,7 @@ def get_json(url):
         return json.load(response)
 
 
-def fetch_articles(limit=32):
+def fetch_articles(limit=32, *, tracked=()):
     if limit < len(PRIORITY):
         raise ValueError("Limit must include both priority articles")
     articles = {}
@@ -42,6 +43,14 @@ def fetch_articles(limit=32):
         url = page.get("next_page")
     if len(articles) < limit:
         raise ValueError(f"Expected {limit} articles, got {len(articles)}")
+    # A newer article may push a tracked ID out of the discovery window.
+    for article_id in sorted(set(tracked) - articles.keys()):
+        try:
+            add(get_json(f"{BASE}/{article_id}.json")["article"])
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            print(f"Unavailable article {article_id}, keeping indexed copy")
     return list(articles.values())
 
 
